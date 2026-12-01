@@ -31,7 +31,7 @@ The project covers five regression models:
 2. **Quadratic Regression**
 3. **Exponential Regression**
 4. **Logarithmic Regression**
-5. **Hyperbolic Regression**
+5. **Lasso Regression**
 
 Each regression model uses its corresponding mathematical formula to analyze the relationship between X and Y values.
 
