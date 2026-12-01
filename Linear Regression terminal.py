@@ -1,18 +1,47 @@
+
 import pandas as pd
 import matplotlib.pyplot as plt
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import mean_squared_error, r2_score
 import numpy as np
 
+
+# Terminal Design
+
+CYAN = "\033[96m"
+RESET = "\033[0m"
+
+LINE = "-" * 65
+BORDER = "=" * 65
+
+
+def header(title):
+    print(f"\n\n{CYAN}{title}{RESET}")
+    print(LINE)
+    print()
+
+
+def main_title():
+    print(f"\n{CYAN}{BORDER}")
+    print("GROUP 5".center(65))
+    print("LINEAR REGRESSION SIMULATOR".center(65))
+    print(f"{BORDER}{RESET}")
+    print("APPDAET | SAT and GPA Prediction".center(65))
+
+
+main_title()
+
 df = pd.read_csv("sample.csv")
+
+header("01 | DATASET")
 print(df)
 
+
+# Linear Regression
 
 def Linear_Regression():
     X = df[['SAT']]
     Y = df[['GPA']]
-
-    
 
     X_train, X_test, Y_train, Y_test = train_test_split(X, Y, test_size=0.2, random_state=42)
     X_mean = X['SAT'].mean()
@@ -23,25 +52,37 @@ def Linear_Regression():
     slope = numearator / denominator
     intercept = Y_mean - (slope * X_mean)
 
-    print("X mean: ", X_mean)
-    print("Y mean: ", Y_mean)
-    print("Slope value:", slope)
-    print("Intercept value:", intercept)
+    header("02 | LINEAR REGRESSION")
+
+    print("X mean          :", X_mean)
+    print("Y mean          :", Y_mean)
+    print("Slope value     :", slope)
+    print("Intercept value :", intercept)
+
+    print()
     print(f"Equation: y = {intercept:.4f} + {slope:.4f}x")
 
     Y_pred = intercept + (slope * X_test['SAT'])
-    print("Actual GPA: ")
+
+    header("03 | ACTUAL GPA")
     print(Y_test)
-    print("Predicted GPA: ")
+
+    header("04 | PREDICTED GPA")
     print(Y_pred)
 
+    header("05 | MODEL PERFORMANCE")
+
     mse = ((Y_test['GPA']-Y_pred)**2).sum()
-    print("MSE: ", mse)
+    print("MSE       :", mse)
 
     ss_res = ((Y_test['GPA'] - Y_pred) ** 2).sum()
     ss_tot = ((Y_test['GPA'] - Y_test['GPA'].mean()) ** 2).sum()
     r_squared = 1 - (ss_res / ss_tot)
-    print("R-squared: ", r_squared)
+    print("R-squared :", r_squared)
+
+    print()
+    print(LINE)
+    print()
 
     plt.scatter(X_test['SAT'], Y_test['GPA'], color = 'blue', label = 'Actual')
     sorted_indices = np.argsort(X_test['SAT'].values)
@@ -54,6 +95,8 @@ def Linear_Regression():
     plt.legend()
     plt.show()
 
+
+# Quadratic Regression
 
 def Quadratic_Regression():
 
@@ -84,11 +127,13 @@ def Quadratic_Regression():
 
     a, b, c = np.linalg.solve(A, B)
 
-    print("Quadratic Regression")
-    print("a:", a)
-    print("b:", b)
-    print("c:", c)
+    header("02 | QUADRATIC REGRESSION")
 
+    print("a :", a)
+    print("b :", b)
+    print("c :", c)
+
+    print()
     print(f"Equation: y = {a:.6f} + {b:.6f}x + {c:.10f}x²")
 
     Y_pred = a + (b * X_test) + (c * (X_test ** 2))
@@ -100,14 +145,19 @@ def Quadratic_Regression():
 
     r_squared = 1 - (ss_res / ss_tot)
 
-    print("Mean Squared Error:", mse)
-    print("R-squared:", r_squared)
+    header("03 | MODEL PERFORMANCE")
+
+    print("Mean Squared Error :", mse)
+    print("R-squared          :", r_squared)
+
+    print()
+    print(LINE)
+    print()
 
     sorted_indices = np.argsort(X_test.values)
 
     X_sorted = X_test.iloc[sorted_indices]
     Y_sorted = Y_pred.iloc[sorted_indices]
-
 
     plt.scatter(X_test, Y_test, color='blue',label='Actual')
     plt.plot(X_sorted, Y_sorted, color='red', linewidth=2, label='Quadratic Prediction')
@@ -118,6 +168,8 @@ def Quadratic_Regression():
     plt.grid(True)
     plt.show()
 
+
+# Exponential Regression
 
 def Exponential_Regression():
 
@@ -145,9 +197,12 @@ def Exponential_Regression():
     a = np.exp(intercept)
     b = slope
 
-    print("Exponential Regression")
-    print("a:", a)
-    print("b:", b)
+    header("02 | EXPONENTIAL REGRESSION")
+
+    print("a :", a)
+    print("b :", b)
+
+    print()
     print(f"Equation: y = {a:.6f} * e^({b:.8f}x)")
 
     Y_pred = a * np.exp(b * X_test)
@@ -159,8 +214,14 @@ def Exponential_Regression():
 
     r_squared = 1 - (ss_res / ss_tot)
 
-    print("Mean Squared Error:", mse)
-    print("R-squared:", r_squared)
+    header("03 | MODEL PERFORMANCE")
+
+    print("Mean Squared Error :", mse)
+    print("R-squared          :", r_squared)
+
+    print()
+    print(LINE)
+    print()
 
     sorted_indices = np.argsort(X_test.values)
 
@@ -176,6 +237,8 @@ def Exponential_Regression():
     plt.grid(True)
     plt.show()
 
+
+# Logarithmic Regression
 
 def Logarithmic_Regression():
 
@@ -203,10 +266,12 @@ def Logarithmic_Regression():
     a = intercept
     b = slope
 
-    print("Logarithmic Regression")
-    print("a:", a)
-    print("b:", b)
+    header("02 | LOGARITHMIC REGRESSION")
 
+    print("a :", a)
+    print("b :", b)
+
+    print()
     print(f"Equation = {a:.6f} + {b:.6f} * ln(x)")
 
     Y_pred = a + (b * np.log(X_test))
@@ -218,8 +283,14 @@ def Logarithmic_Regression():
 
     r_squared = 1 - (ss_res / ss_tot)
 
-    print("Mean Squared Error:", mse)
-    print("R-squared:", r_squared)
+    header("03 | MODEL PERFORMANCE")
+
+    print("Mean Squared Error :", mse)
+    print("R-squared          :", r_squared)
+
+    print()
+    print(LINE)
+    print()
 
     sorted_indices = np.argsort(X_test.values)
 
@@ -236,7 +307,24 @@ def Logarithmic_Regression():
     plt.show()
 
 
+# Main Menu
+
+header("AVAILABLE REGRESSION MODELS")
+
+print("  Linear Regression")
+print()
+print("  Quadratic Regression")
+print()
+print("  Exponential Regression")
+print()
+print("  Logarithmic Regression")
+
+print()
+print(LINE)
+print()
+
 choice = input("What model would you like to use?")
+
 if choice == "Linear".lower():
     Linear_Regression()
 elif choice == "Quadratic".lower():
