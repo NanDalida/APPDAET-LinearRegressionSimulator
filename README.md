@@ -1,7 +1,7 @@
 # APPDAET – Least Squares Regression Simulator
 
 ### Group 5 | Application Development Final Project
-
+Go, San Jose, Dalida, Agtutubo, Sismundo
 
 ## Project Overview
 
