@@ -16,17 +16,20 @@ BORDER = "=" * 65
 
 
 def header(title):
-    print(f"\n\n{CYAN}{title}{RESET}")
+    print()
+    print(f"{CYAN}{title}{RESET}")
     print(LINE)
     print()
 
 
 def main_title():
-    print(f"\n{CYAN}{BORDER}")
+    print()
+    print(f"{CYAN}{BORDER}")
     print("GROUP 5".center(65))
     print("LINEAR REGRESSION SIMULATOR".center(65))
     print(f"{BORDER}{RESET}")
     print("APPDAET | SAT and GPA Prediction".center(65))
+    print()
 
 
 main_title()
@@ -40,6 +43,7 @@ print(df)
 # Linear Regression
 
 def Linear_Regression():
+
     X = df[['SAT']]
     Y = df[['GPA']]
 
@@ -311,27 +315,24 @@ def Logarithmic_Regression():
 
 header("AVAILABLE REGRESSION MODELS")
 
-print("  Linear Regression")
-print()
-print("  Quadratic Regression")
-print()
-print("  Exponential Regression")
-print()
-print("  Logarithmic Regression")
+print("  [1]  Linear Regression")
+print("  [2]  Quadratic Regression")
+print("  [3]  Exponential Regression")
+print("  [4]  Logarithmic Regression")
 
 print()
 print(LINE)
 print()
 
-choice = input("What model would you like to use?")
+choice = input("What model would you like to use? ")
 
-if choice == "Linear".lower():
+if choice == "1" or choice == "Linear".lower():
     Linear_Regression()
-elif choice == "Quadratic".lower():
+elif choice == "2" or choice == "Quadratic".lower():
     Quadratic_Regression()
-elif choice == "Exponential".lower():
+elif choice == "3" or choice == "Exponential".lower():
     Exponential_Regression()
-elif choice == "Logarithmic".lower():
+elif choice == "4" or choice == "Logarithmic".lower():
     Logarithmic_Regression()
 else:
     print("Not in the choices")
